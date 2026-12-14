@@ -4,5 +4,5 @@ pydantic
 joblib
 pandas
 uvicorn
-# scikit-learn>1.4
-# xgboost
+scikit-learn>1.4
+xgboost
