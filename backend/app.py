@@ -1,9 +1,12 @@
+from pathlib import Path
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field, ConfigDict
 import joblib
 import pandas as pd
 
 app = FastAPI()
+
+BASE = Path(__file__).resolve().parent
 
 
 class FlightInput(BaseModel):
@@ -21,7 +24,7 @@ class FlightInput(BaseModel):
 
 
 # load model
-model = joblib.load("xgb_price_model.pkl")
+model = joblib.load(BASE + "xgb_price_model.pkl")
 
 FEATURE_COLUMNS = [
     "airline",
