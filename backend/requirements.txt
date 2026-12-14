@@ -1,7 +1,8 @@
+pathlib
 fastapi
-uvicorn
-pandas
-numpy
-scikit-learn>1.4
-xgboost
+pydantic
 joblib
+pandas
+uvicorn
+# scikit-learn>1.4
+# xgboost
