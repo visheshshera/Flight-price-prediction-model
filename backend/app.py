@@ -24,7 +24,7 @@ class FlightInput(BaseModel):
 
 
 # load model
-model = joblib.load(BASE + "xgb_price_model.pkl")
+model = joblib.load(BASE / "xgb_price_model.pkl")
 
 FEATURE_COLUMNS = [
     "airline",
