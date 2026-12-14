@@ -1,7 +1,23 @@
 import requests
 import streamlit as st
+import joblib
+from pathlib import Path
+import pandas as pd
 
 st.title("✈️ Flight Price Predictor")
+
+
+BASE = Path(__file__).resolve().parent
+
+
+@st.cache_resource
+def load_model():
+    model = joblib.load(BASE / "xgb_price_model.pkl")
+    return model
+
+
+model = load_model()
+
 
 airline = st.selectbox(
     "Airline", ["SpiceJet", "AirAsia", "Vistara", "GO_FIRST", "Indigo", "Air_India"]
@@ -37,5 +53,7 @@ if st.button("Predict"):
         "duration": duration,
         "days_left": days_left,
     }
-    response = requests.post("http://127.0.0.1:8000/predict", json=data)
-    st.write("Predicted Flight Price: ", round(response.json()["predicted_price"], 2))
+
+    prediction = model.predict(pd.DataFrame([data]))[0]
+
+    st.write(f"Predicted Flight Price: **₹{float(prediction):,.2f}**")
