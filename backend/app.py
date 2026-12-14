@@ -9,8 +9,6 @@ app = FastAPI()
 BASE_DIR = Path(__file__).resolve().parent
 MODEL_PATH = BASE_DIR.parent / "xgb_price_model.pkl"
 
-model = joblib.load(MODEL_PATH)
-
 
 class FlightInput(BaseModel):
     model_config = ConfigDict(populate_by_name=True)
