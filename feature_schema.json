@@ -1,0 +1,26 @@
+{
+    "columns": [
+        "airline",
+        "source_city",
+        "departure_time",
+        "stops",
+        "arrival_time",
+        "destination_city",
+        "class",
+        "duration",
+        "days_left"
+    ],
+    "numeric": [
+        "duration",
+        "days_left"
+    ],
+    "categorical": [
+        "airline",
+        "source_city",
+        "departure_time",
+        "stops",
+        "arrival_time",
+        "destination_city",
+        "class"
+    ]
+}
