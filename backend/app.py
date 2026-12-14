@@ -6,7 +6,10 @@ import pandas as pd
 
 app = FastAPI()
 
-BASE = Path(__file__).resolve().parent
+BASE_DIR = Path(__file__).resolve().parent
+MODEL_PATH = BASE_DIR.parent / "xgb_price_model.pkl"
+
+model = joblib.load(MODEL_PATH)
 
 
 class FlightInput(BaseModel):
@@ -24,7 +27,7 @@ class FlightInput(BaseModel):
 
 
 # load model
-model = joblib.load(BASE / "xgb_price_model.pkl")
+model = joblib.load(MODEL_PATH)
 
 FEATURE_COLUMNS = [
     "airline",
